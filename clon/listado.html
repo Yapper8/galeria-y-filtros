@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>LumenStudio — Galería con Filtros</title>
+    <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+    <header>
+        <div class="container nav-bar">
+            <a class="brand" href="index.html">LumenStudio</a>
+            <nav aria-label="Navegación principal">
+                <a href="index.html">Inicio</a>
+                <a href="listado.html">Galería y filtros</a>
+                <a href="detalle.html?id=1">Detalle</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <h1>Galería y filtros</h1>
+            <p>Filtra por palabra clave, categoría o efecto visual.</p>
+            <div class="filters">
+                <input id="search-input" type="search" placeholder="Buscar por título o etiqueta..."
+                    aria-label="Buscar fotos" />
+                <select id="category-select" aria-label="Filtrar por categoría">
+                    <option value="todas">Todas las categorías</option>
+                    <option value="Retrato">Retrato</option>
+                    <option value="Paisaje">Paisaje</option>
+                    <option value="Naturaleza">Naturaleza</option>
+                </select>
+                <select id="effect-select" aria-label="Filtrar por efecto">
+                    <option value="todos">Todos los efectos</option>
+                    <option value="Tono dorado">Tono dorado</option>
+                    <option value="Color vivo">Color vivo</option>
+                    <option value="Niebla suave">Niebla suave</option>
+                    <option value="Blanco y negro">Blanco y negro</option>
+                </select>
+            </div>
+        </section>
+
+        <section id="gallery-grid" class="gallery-grid" aria-live="polite"></section>
+    </main>
+
+    <script src="main.js"></script>
+</body>
+
+</html>

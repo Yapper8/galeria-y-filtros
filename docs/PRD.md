@@ -8,26 +8,26 @@
 | ------------------- | ---------------------------- |
 | Alumno              | Adrian Mendez                |
 | Proyecto n.º        | 26                           |
-| Sitio de referencia |                              |
+| Sitio de referencia | [https://picsart.com/es/photo-effects/]                             |
 | Compañero revisor   | Anayerlis Chacoa             |
 | URL desplegada      | (se completa en el Sprint 5) |
 
 ## 1. Problema
 
 ¿Qué problema real resuelve y a quién le duele? (3 a 5 líneas)
-Los creadores de contenido, diseñadores y usuarios generales suelen acumular cientos de imagenes sin una estructura clara de clasificacion, lo que dificultad encontrar referencias visualesespecificas de forma rapida. Navegar por carpetas locales o feeds interminables sin criterios de búsqueda genera pérdida de tiempo y frustración. Esta aplicación resuelve la desorganización visual ofreciendo una galería centralizada que permite filtrar y ubicar fotografías al instante según sus atributos.
+Los creadores de contenido, diseñadores y usuarios generales suelen acumular cientos de imágenes sin una estructura clara de clasificación, lo que dificulta encontrar referencias visuales específicas de forma rápida. Navegar por carpetas locales o feeds interminables sin criterios de búsqueda genera pérdida de tiempo y frustración. Esta aplicación resuelve la desorganización visual ofreciendo una galería centralizada que permite filtrar y ubicar fotografías al instante según sus atributos
 
 ## 2. Usuarios
 
 - **Usuario principal:** quién es, qué necesita, desde qué dispositivo entra.
-  Creador digital, diseñador o estudiante que necesita explorar, organizar y encontrar referencias fotográficas específicas rápidamente; accede principalmente desde navegador web de escritorio o teléfono móvil.
+  Creador digital, diseñador o estudiante que necesita explorar, organizar y encontrar referencias fotográficas específicas rápidamente; accede principalmente desde navegador web de escritorio o teléfono móvil
 - **Usuario secundario:**
-  Administrador o curador de contenido encargado de subir nuevas fotografías, asignarles etiquetas/categorías y mantener actualizado el catálogo de la galería.
+  Administrador o curador de contenido encargado de subir nuevas fotografías, asignarles etiquetas/categorías y mantener actualizado el catálogo de la galería
 
 ## 3. Objetivo y métrica de éxito
 
-Ejemplo: «Un bodeguero registra una venta en menos de 10 segundos».
-Permitir que cualquier usuario encuentre y visualice una fotografía específica dentro de la galería aplicando filtros combinados en menos de 10 segundos.
+Ejemplo: «Un bodeguero registra una venta en menos de 10 segundos»
+Permitir que cualquier usuario encuentre y visualice una fotografía específica dentro de la galería aplicando filtros combinados en menos de 10 segundos
 
 ## 4. Alcance del MVP
 
