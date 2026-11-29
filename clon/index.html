@@ -1,19 +1,51 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="es">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Recreación · Inicio</title>
-    <link rel="stylesheet" href="./styles.css" />
-  </head>
-  <body>
-    <header>
-      <!-- Tu marca, no la del sitio original -->
-    </header>
-    <main>
-      <!-- Pantalla 1 de 3 -->
-    </main>
-    <footer></footer>
-    <script src="./main.js"></script>
-  </body>
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LumenStudio — Galería y Filtros</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header>
+    <div class="container nav-bar">
+      <a class="brand" href="index.html">LumenStudio</a>
+      <nav aria-label="Navegación principal">
+        <a href="index.html">Inicio</a>
+        <a href="listado.html">Galería y filtros</a>
+        <a href="detalle.html?id=1">Detalle</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <span class="badge">Marca propia · HTML, CSS y JS puro</span>
+      <h1>Explora fotos y filtros sin distracciones</h1>
+      <p>
+        Recreación inspirada en la experiencia de efectos fotográficos de Picsart,
+        enfocada en mostrar la galería desde el primer segundo y cargar rápido en móvil y escritorio.
+      </p>
+      <a class="btn" href="listado.html">Ir a la galería con filtros</a>
+    </section>
+
+    <section class="improvements" aria-label="Tres mejoras principales">
+      <article class="card">
+        <h2>1. Sin banners invasivos</h2>
+        <p>Eliminamos anuncios flotantes y barras fijas que tapen la vista de las fotos.</p>
+      </article>
+      <article class="card">
+        <h2>2. Carga ligera y limpia</h2>
+        <p>Sin scripts pesados de rastreo ni errores en consola, para una navegación fluida.</p>
+      </article>
+      <article class="card">
+        <h2>3. Filtros directos</h2>
+        <p>Busca y filtra por categoría o efecto al instante en pantallas de 375 px y 1280 px.</p>
+      </article>
+    </section>
+  </main>
+</body>
+
 </html>
