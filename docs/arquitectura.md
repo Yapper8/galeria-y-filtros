@@ -84,4 +84,18 @@ flowchart LR
   R -. usa .-> S[shared/<br/>structures · algorithms · logger]
 ```
 
-Actualiza esta sección con las funcionalidades de tu producto (historia H2.1).
+Funcionalidades de LumenStudio (Galería con filtros de fotos)
+
+La carpeta `src/` organiza el producto por funcionalidades del negocio:
+
+- `src/photos/`: gestión del catálogo de fotos, vista de detalle, etiquetas y categorías.
+  - `photo.model.ts`: tipos y validación Zod de fotos.
+  - `photo.repository.ts`: consultas SQL parametrizadas a PostgreSQL.
+  - `photo.routes.ts`: endpoints REST (`/api/photos`).
+  - `photo.api.ts` y `photo.view.ts`: conexión y vista de pantalla.
+- `src/filters/`: filtros visuales aplicables a las fotografías y búsqueda por efecto/categoría.
+  - `filter.model.ts`: tipos y validación Zod de filtros visuales.
+  - `filter.repository.ts`: consultas SQL de filtros y relación con fotos.
+  - `filter.routes.ts`: endpoints REST (`/api/filters`).
+- `src/shared/`: utilidades técnicas reutilizables (`config.ts`, `db.ts`, `logger.ts`, estructuras y algoritmos) sin importar lógica de negocio.
+- `src/app/`: punto de arranque (`server.ts`, `create-app.ts`, `web/`) que conecta las funcionalidades.
