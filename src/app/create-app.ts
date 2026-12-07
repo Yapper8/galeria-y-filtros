@@ -1,20 +1,24 @@
-// Arma la aplicación Express: conecta las rutas de cada funcionalidad del producto.
-// Recibe sus dependencias (el pool de la base de datos) en lugar de crearlas: así las
-// pruebas de integración pueden pasar la base de pruebas.
+// Arma la aplicacion Express: conecta las rutas de cada funcionalidad del producto.
+// Recibe sus dependencias (el pool de la base de datos) en lugar de crearlas: asi las
+// pruebas de integracion pueden pasar la base de pruebas.
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import express, { type ErrorRequestHandler } from 'express';
 import { ZodError } from 'zod';
-import type { Pool } from '../shared/db.ts';
-import { logger } from '../shared/logger.ts';
-import { createTaskRepository } from '../tasks/task.repository.ts';
-import { createTaskRouter } from '../tasks/task.routes.ts';
+import type { Pool } from '../shared/db.js';
+import { logger } from '../shared/logger.js';
+import { createTaskRepository } from '../tasks/task.repository.js';
+import { createTaskRouter } from '../tasks/task.routes.js';
+import { createPhotoRepository } from '../photos/photo.repository.js';
+import { createPhotoRouter } from '../photos/photo.routes.js';
+import { createFilterRepository } from '../filters/filter.repository.js';
+import { createFilterRouter } from '../filters/filter.routes.js';
 
 const webDist = path.resolve(import.meta.dirname, '../../dist/web');
 
 const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
   if (error instanceof ZodError) {
-    res.status(400).json({ error: 'Datos no válidos', issues: error.issues });
+    res.status(400).json({ error: 'Datos no validos', issues: error.issues });
     return;
   }
   logger.error('Error no controlado', error);
@@ -36,17 +40,17 @@ export function createApp({ pool }: { pool: Pool }) {
     res.json({ status: 'ok' });
   });
 
-  // Una línea por funcionalidad. Cuando agregues src/sales, aquí va /api/sales.
   app.use('/api/tasks', createTaskRouter(createTaskRepository(pool)));
+  app.use('/api/photos', createPhotoRouter(createPhotoRepository(pool)));
+  app.use('/api/filters', createFilterRouter(createFilterRepository(pool)));
 
   app.use('/api', (_req, res) => {
     res.status(404).json({ error: 'Ruta no encontrada' });
   });
 
-  // En producción el mismo servidor entrega el frontend ya construido (npm run build).
   if (existsSync(webDist)) {
     app.use(express.static(webDist));
-    app.get(/^\/(?!api\/).*/, (_req, res) => {
+    app.get(/^(?!\/api\/).*/, (_req, res) => {
       res.sendFile(path.join(webDist, 'index.html'));
     });
   }
