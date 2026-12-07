@@ -84,54 +84,50 @@ Lo que NO vas a construir.
 
 ## 8. Modelo de datos
 
-Diagrama entidad-relación y tablas PostgreSQL con tipos, claves y restricciones.
-GitHub dibuja diagramas Mermaid; edita este ejemplo:
+Diagrama entidad-relación (6 tablas y relaciones muchos a muchos) y tablas PostgreSQL con tipos, claves y restricciones:
 
 ```mermaid
 erDiagram
-  CLIENTE ||--o{ PEDIDO : hace
-  PEDIDO ||--|{ LINEA_PEDIDO : contiene
-  PRODUCTO ||--o{ LINEA_PEDIDO : aparece_en
-  CLIENTE {
+  CATEGORIA ||--o{ FOTO : clasifica
+  FOTO ||--o{ FOTO_FILTRO : aplica
+  FILTRO ||--o{ FOTO_FILTRO : define
+  FOTO ||--o{ FOTO_ETIQUETA : tiene
+  ETIQUETA ||--o{ FOTO_ETIQUETA : agrupa
+
+  CATEGORIA {
     int id PK
-    text nombre
-    text telefono
+    text nombre UK
   }
-  PEDIDO {
+  FOTO {
     int id PK
-    int cliente_id FK
+    int categoria_id FK
+    text titulo
+    text descripcion
+    text url_imagen
     timestamptz creado_en
+  }
+  FILTRO {
+    int id PK
+    text nombre UK
+    text regla_css
+    int intensidad_defecto
+  }
+  FOTO_FILTRO {
+    int foto_id PK,FK
+    int filtro_id PK,FK
+    int intensidad
+    timestamptz aplicado_en
+  }
+  ETIQUETA {
+    int id PK
+    text nombre UK
+  }
+  FOTO_ETIQUETA {
+    int foto_id PK,FK
+    int etiqueta_id PK,FK
   }
 ```
 
-```mermaid
-erDiagram
-    CATEGORIA ||--o{ FOTO : clasifica
-    FOTO ||--o{ FOTO_ETIQUETA : tiene
-    ETIQUETA ||--o{ FOTO_ETIQUETA : agrupa
-
-    CATEGORIA {
-        int id PK
-        text nombre
-        text slug
-    }
-    FOTO {
-        int id PK
-        int categoria_id FK
-        text titulo
-        text descripcion
-        text url_imagen
-        text autor
-        timestamptz creado_en
-    }
-    ETIQUETA {
-        int id PK
-        text nombre
-    }
-    FOTO_ETIQUETA {
-        int foto_id FK
-        int etiqueta_id FK
-    }
 ## 9. Reto técnico distintivo
 
 El que te tocó en el catálogo y cómo piensas resolverlo.
