@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { DoublyLinkedList } from '../../src/shared/structures/linked-list';
-import { Queue } from '../../src/shared/structures/queue';
-import { HashTable } from '../../src/shared/structures/hash-table';
+import { DoublyLinkedList } from '../../src/shared/structures/linked-list.js';
+import { Queue } from '../../src/shared/structures/queue.js';
+import { HashTable } from '../../src/shared/structures/hash-table.js';
 
 describe('Estructuras de datos Sprint 3', () => {
   it('DoublyLinkedList inserta al inicio/final, extrae y convierte a arreglo', () => {
